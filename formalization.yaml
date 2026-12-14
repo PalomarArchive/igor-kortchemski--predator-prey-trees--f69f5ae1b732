@@ -210,7 +210,8 @@ review:
     local run of the Comparator tools (statement comparison, axiom check,
     leanchecker and NanoDa replay) passed on this repository's first commit,
     b33f37f; later commits change only documentation and metadata. The
-    official Palomar preflight has not been run.
+    official Palomar full preflight (Comparator, con-ron and NanoDa) passed
+    on commit c0b51f5, with the same Lean sources.
 alignment:
   namespace: PredatorPreyTrees
   statements:

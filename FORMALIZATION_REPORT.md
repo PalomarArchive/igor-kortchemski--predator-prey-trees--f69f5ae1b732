@@ -325,7 +325,11 @@ All items concern the repository's first commit, `b33f37f`, with Lean `v4.35.0`,
   - Outcome: statements and reachable constants match; only permitted axioms occur.
   - **passed (local)**
 - **Kernel replay:** `leanchecker` and NanoDa ran on the Solution export with no error output.
-  **passed**. Full Palomar verification: **not run**.
+  **passed**.
+- **Official Palomar full preflight** (pipeline `e54accd`, profile `palomar-standard-v1`), on
+  commit `c0b51f5`, whose Lean sources are those of `b33f37f`: Comparator accepted the Solution;
+  con-ron accepted 67839 declarations and NanoDa accepted the export. One advisory warning: the
+  Challenge exceeds the preferred review size of 32 KiB and 300 lines. **passed**
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
@@ -363,4 +367,4 @@ No coverage obligation remains: all 14 statements are proved. What remains open:
 
 1. **The written proofs.** Where a library theorem replaces the paper's argument, the written proof
    is not checked by Lean. The slips found are listed under "Corrections to the paper".
-2. **Official Palomar verification:** not run.
+2. **Palomar registration:** not yet requested.

@@ -4,8 +4,8 @@
 
 A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
 replay, with `scripts/local_compare.py`) passed on this repository's first commit, `b33f37f`;
-later commits change only documentation and metadata. The official Palomar preflight has not been
-run. The CI badge above shows the build of the current `main`.
+later commits change only documentation and metadata. The official Palomar full preflight
+(Comparator, con-ron and NanoDa) passed on commit `c0b51f5`, with the same Lean sources. The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Predator-prey dynamics on infinite trees: a branching random walk
 approach* by Igor Kortchemski ([arXiv:1312.4933v2](https://arxiv.org/abs/1312.4933v2)), published in
