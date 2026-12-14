@@ -1,0 +1,48 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PredatorPreyTrees.theorem_1",
+    "PredatorPreyTrees.corollary_2",
+    "PredatorPreyTrees.proposition_3",
+    "PredatorPreyTrees.theorem_4_i",
+    "PredatorPreyTrees.theorem_4_ii",
+    "PredatorPreyTrees.theorem_5_i",
+    "PredatorPreyTrees.theorem_5_ii",
+    "PredatorPreyTrees.theorem_9_i",
+    "PredatorPreyTrees.theorem_9_ii",
+    "PredatorPreyTrees.proposition_10_i",
+    "PredatorPreyTrees.proposition_10_ii",
+    "PredatorPreyTrees.theorem_6",
+    "PredatorPreyTrees.corollary_7",
+    "PredatorPreyTrees.theorem_8",
+    "BGW.LocallyFinite.child._proof_1",
+    "BGW.LocallyFinite.canonical_pruneRaw",
+    "BGW.BranchingRandomWalk.tiltedStepLaw._proof_1",
+    "BGW.BranchingRandomWalk.chaseEscapeClockFieldLaw._proof_1",
+    "PredatorPreyTrees.ceTransitionMeasure._proof_1",
+    "PredatorPreyTrees.ceExitKernel._proof_1",
+    "PredatorPreyTrees.ceExitKernel._proof_2",
+    "PredatorPreyTrees.measurable_ceLastConfig",
+    "PredatorPreyTrees.ceStepKernel._proof_1",
+    "PredatorPreyTrees.ceStepKernel_isMarkov",
+    "PredatorPreyTrees.IsChaseEscapeLaw._proof_1",
+    "PredatorPreyTrees.criticalRate._proof_1",
+    "PredatorPreyTrees.subcriticalExponent._proof_1",
+    "PredatorPreyTrees.chaseEscapeReproductionLaw._proof_1",
+    "PredatorPreyTrees.instIsProbabilityMeasureReproductionChaseEscapeReproductionLaw",
+    "BGW.BranchingRandomWalk.position_nil",
+    "BGW.BranchingRandomWalk.position_cons",
+    "BGW.BranchingRandomWalk.ChaseEscapeStatus.enumList_nodup",
+    "BGW.BranchingRandomWalk.instFintypeChaseEscapeStatus._proof_1"
+  ],
+  "definition_names": [
+    "BGW.BranchingRandomWalk.position"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

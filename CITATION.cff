@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Predator-prey dynamics on infinite trees: a branching random walk approach: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/predator-prey-trees
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - chase-escape process
+  - branching random walks
+  - Galton–Watson trees
+abstract: >-
+  Lean 4 formalization of "Predator-prey dynamics on infinite trees: a
+  branching random walk approach" by Igor Kortchemski (arXiv:1312.4933v2).
+  Every numbered result of the paper is proved, within the scope below: Theorems 1, 4, 5, 6, 8 and 9,
+  Corollaries 2 and 7, Proposition 3 and Proposition 10. Theorems 4 and 9 and
+  Proposition 10 are stated for the d-ary tree only, and Theorem 5 for d ≥ 2.
+  The proofs use only the axioms propext, Classical.choice and Quot.sound.
+  Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Predator-prey dynamics on infinite trees: a branching random walk approach"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Journal of Theoretical Probability
+    volume: 29
+    year: 2016
+    start: 1027
+    end: 1046
+    doi: 10.1007/s10959-015-0603-2
+    url: https://doi.org/10.1007/s10959-015-0603-2
