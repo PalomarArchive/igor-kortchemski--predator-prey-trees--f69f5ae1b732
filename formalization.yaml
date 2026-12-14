@@ -209,7 +209,7 @@ review:
     re-audited by a reviewer from a different model family than its author. A
     local run of the Comparator tools (statement comparison, axiom check,
     leanchecker and NanoDa replay) passed on this repository's first commit,
-    FIRSTCOMMIT; later commits change only documentation and metadata. The
+    b33f37f; later commits change only documentation and metadata. The
     official Palomar preflight has not been run.
 alignment:
   namespace: PredatorPreyTrees

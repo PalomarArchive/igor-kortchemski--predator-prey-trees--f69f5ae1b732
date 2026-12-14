@@ -23,7 +23,7 @@ does not log every Lean edit.
   conjecture of Section 2.4 and the remarks.
 - **Lean repository:** `igor-kortchemski/predator-prey-trees` on GitHub, namespace and module
   `PredatorPreyTrees`. It is not published yet. The checks below were run on the repository's first
-  commit, `FIRSTCOMMIT`.
+  commit, `b33f37f`.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`); random-trees-lean `v1.0.1`
   (`3fe0ebb65a83f140bcdc288df6a00d659476cba3`), imported as the Lake package `bgw` with root
@@ -282,7 +282,7 @@ published is the author's decision. Page numbers are those of arXiv v2.
 
 ## Verification and assumptions
 
-All items concern the repository's first commit, `FIRSTCOMMIT`, with Lean `v4.35.0`, Mathlib
+All items concern the repository's first commit, `b33f37f`, with Lean `v4.35.0`, Mathlib
 `56a0058…` and random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in `lake-manifest.json`.
 
 - **Axioms:** the axiom closure of each of the 14 statements is `propext`, `Classical.choice` and

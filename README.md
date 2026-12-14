@@ -3,7 +3,7 @@
 [![CI](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
-replay, with `scripts/local_compare.py`) passed on this repository's first commit, `FIRSTCOMMIT`;
+replay, with `scripts/local_compare.py`) passed on this repository's first commit, `b33f37f`;
 later commits change only documentation and metadata. The official Palomar preflight has not been
 run. The CI badge above shows the build of the current `main`.
 
