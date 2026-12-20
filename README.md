@@ -2,12 +2,14 @@
 
 [![CI](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
-replay, with `scripts/local_compare.py`) passed on this repository's first commit, `b33f37f`, and
-the official Palomar full preflight (Comparator, con-ron and NanoDa) on commit `c0b51f5`, with the
-same Lean sources. Neither was rerun on the later commits, which change documentation, metadata
-and the docstrings of two Lean files only, with no declaration change. The CI badge above shows
-the build of the current `main`.
+Three checks passed in December 2026 on commit `7ef8547`: a local run of the Comparator tools
+(statement comparison, axiom check, `leanchecker` and NanoDa replay, with
+`scripts/local_compare.py`), the CI build and axiom check, and the official Palomar full preflight
+(Comparator, con-ron and NanoDa), run by the submitter and distinct from Palomar's own
+verification of a submitted commit. Later commits change only documentation and metadata. The
+same checks had passed on the first commit, `b33f37f` (the preflight on `c0b51f5`, with the same
+Lean sources); `7ef8547` revised the docstrings of two Lean files, with no declaration change.
+The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Predator-prey dynamics on infinite trees: a branching random walk
 approach* by Igor Kortchemski ([arXiv:1312.4933v2](https://arxiv.org/abs/1312.4933v2)), published in

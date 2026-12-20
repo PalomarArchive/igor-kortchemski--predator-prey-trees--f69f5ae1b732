@@ -224,13 +224,16 @@ review:
     The 14 statements had audits from three model families and four blind
     read-backs, and the author approved them before the proofs started. They
     were then frozen and checked byte for byte at each merge. Every proof was
-    re-audited by a reviewer from a different model family than its author. A
-    local run of the Comparator tools (statement comparison, axiom check,
-    leanchecker and NanoDa replay) passed on this repository's first commit,
-    b33f37f, and the official Palomar full preflight (Comparator, con-ron and
-    NanoDa) passed on commit c0b51f5, with the same Lean sources. Neither
-    was rerun on the later commits, which change documentation, metadata and
-    the docstrings of two Lean files only, with no declaration change.
+    re-audited by a reviewer from a different model family than its author.
+    In December 2026, on commit 7ef8547, a local run of the Comparator tools
+    (statement comparison, axiom check, leanchecker and NanoDa replay), the
+    CI build and axiom check, and the official Palomar full preflight
+    (Comparator, con-ron and NanoDa), run by the submitter and distinct from
+    Palomar's own verification of a submitted commit, all passed; later
+    commits change only documentation and metadata. The same checks had
+    passed on the first commit, b33f37f (the preflight on c0b51f5, with the
+    same Lean sources); 7ef8547 revised the docstrings of two Lean files,
+    with no declaration change.
 alignment:
   namespace: PredatorPreyTrees
   statements:

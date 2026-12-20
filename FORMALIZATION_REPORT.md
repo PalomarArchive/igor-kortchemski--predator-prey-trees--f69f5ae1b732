@@ -22,10 +22,8 @@ does not log every Lean edit.
   Proposition 10 are stated for the $d$-ary tree ($\nu=\delta_d$, $d\ge2$) only. Out of scope: the
   conjecture of Section 2.4 and the remarks.
 - **Lean repository:** `igor-kortchemski/predator-prey-trees` on GitHub, public since December
-  2026, namespace and module `PredatorPreyTrees`. The checks below were run on the repository's
-  first commit, `b33f37f`, and on `c0b51f5`, with the same Lean sources, and were not rerun on
-  the later commits, which change documentation, metadata and the docstrings of two Lean files
-  only, with no declaration change.
+  2026, namespace and module `PredatorPreyTrees`. The checks below were run in December 2026 on
+  commit `7ef8547`; later commits change only documentation and metadata.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`); random-trees-lean `v1.0.1`
   (`3fe0ebb65a83f140bcdc288df6a00d659476cba3`), imported as the Lake package `bgw` with root
@@ -306,11 +304,13 @@ published is the author's decision. Page numbers are those of arXiv v2.
 
 ## Verification and assumptions
 
-The local items concern the repository's first commit, `b33f37f`, and the official preflight
-concerns `c0b51f5`, which has the same Lean sources, with Lean `v4.35.0`, Mathlib `56a0058…` and
-random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in `lake-manifest.json`. Neither was rerun on the
-later commits, which change documentation, metadata and the docstrings of `Defs.lean` and
-`Challenge.lean` only, with no declaration change.
+All items concern commit `7ef8547` (December 2026), with Lean `v4.35.0`, Mathlib `56a0058…` and
+random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in `lake-manifest.json`; later commits change
+only documentation and metadata. The same checks had passed on the repository's first commit,
+`b33f37f` (the official preflight on `c0b51f5`, with the same Lean sources). `7ef8547` revised the
+docstrings of `Defs.lean` and `Challenge.lean`, with no declaration change. The CI workflow
+builds the project and checks the axioms of the 14 statements on each push; it passed on
+`7ef8547`.
 
 - **Axioms:** the axiom closure of each of the 14 statements is `propext`, `Classical.choice` and
   `Quot.sound`, with no `sorryAx`. **passed**
@@ -350,15 +350,16 @@ later commits, which change documentation, metadata and the docstrings of `Defs.
     `position_cons`), and one definition hole, `BGW.BranchingRandomWalk.position`, pinned by
     `position_nil` and `position_cons`.
   - Permitted axioms: `propext`, `Quot.sound` and `Classical.choice`. NanoDa enabled.
-  - `Challenge.lean` (915 lines at `b33f37f`) imports only Mathlib.
+  - `Challenge.lean` (924 lines) imports only Mathlib.
   - Outcome: statements and reachable constants match; only permitted axioms occur.
   - **passed (local)**
 - **Kernel replay:** `leanchecker` and NanoDa ran on the Solution export with no error output.
   **passed**.
-- **Official Palomar full preflight** (pipeline `e54accd`, profile `palomar-standard-v1`), on
-  commit `c0b51f5`, whose Lean sources are those of `b33f37f`: Comparator accepted the Solution;
-  con-ron accepted 67839 declarations and NanoDa accepted the export. One advisory warning: the
-  Challenge exceeds the preferred review size of 32 KiB and 300 lines. **passed**
+- **Official Palomar full preflight** (pipeline `e54accd`, profile `palomar-standard-v1`), run by
+  the submitter on commit `7ef8547`, and distinct from Palomar's own verification of a submitted
+  commit: Comparator accepted the Solution; con-ron accepted 67839 declarations and NanoDa
+  accepted the export. One advisory warning: the Challenge exceeds the preferred review size of
+  32 KiB and 300 lines. **passed**
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
