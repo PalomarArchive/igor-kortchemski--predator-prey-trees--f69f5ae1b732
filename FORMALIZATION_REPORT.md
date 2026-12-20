@@ -21,9 +21,11 @@ does not log every Lean edit.
   $d\ge2$), Theorem 6, Corollary 7 and Theorem 8 are in the paper's generality. Theorems 4 and 9 and
   Proposition 10 are stated for the $d$-ary tree ($\nu=\delta_d$, $d\ge2$) only. Out of scope: the
   conjecture of Section 2.4 and the remarks.
-- **Lean repository:** `igor-kortchemski/predator-prey-trees` on GitHub, namespace and module
-  `PredatorPreyTrees`. It is not published yet. The checks below were run on the repository's first
-  commit, `b33f37f`.
+- **Lean repository:** `igor-kortchemski/predator-prey-trees` on GitHub, public since December
+  2026, namespace and module `PredatorPreyTrees`. The checks below were run on the repository's
+  first commit, `b33f37f`, and on `c0b51f5`, with the same Lean sources, and were not rerun on
+  the later commits, which change documentation, metadata and the docstrings of two Lean files
+  only, with no declaration change.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`); random-trees-lean `v1.0.1`
   (`3fe0ebb65a83f140bcdc288df6a00d659476cba3`), imported as the Lake package `bgw` with root
@@ -31,10 +33,11 @@ does not log every Lean edit.
 
 **Outcome.** All 14 statements are proved in Lean. No `sorry` and no custom axiom is used, and the
 axioms are the standard `propext`, `Classical.choice` and `Quot.sound`. Some statements differ from
-the written ones in a way that matters: Theorem 8 is proved under a weaker hypothesis, Theorem 5
-requires $d\ge2$, Corollary 2 for $x>0$ rests on a convention, and Theorems 4, 5, 9 and
-Proposition 10 are for the $d$-ary tree only; see "Substantive differences". The statements
-were approved by the author before the proofs were written.
+the written ones in a way that matters: Theorem 5 requires $d\ge2$, Corollary 2 for $x>0$ rests on
+a convention, and Theorems 4, 5, 9 and Proposition 10 are for the $d$-ary tree only; see
+"Substantive differences". Theorem 8 is stated with the paper's hypotheses; its proof uses only
+part of them (D9), and the stronger statement this gives is neither a declaration nor compared.
+The statements were approved by the author before the proofs were written.
 
 ## Result correspondence
 
@@ -45,7 +48,6 @@ follows:
   choices".
 - **Restricted:** the paper's generality is cut down by the declared scope (the $d$-ary tree, or
   the paper's branching random walk).
-- **Stronger:** Lean proves more, and the paper's statement is a checked special case.
 - **Convention:** a point the paper leaves implicit is given an explicit reading.
 
 All declarations are in the namespace `PredatorPreyTrees` and in
@@ -63,7 +65,7 @@ are abbreviated with `BRW` for `BGW.BranchingRandomWalk`.
 | 7 | Theorem 5 (ii) | p. 6 | [`theorem_5_ii`](PredatorPreyTrees/Statements.lean#L128) | Restricted | Library `tendsto_subcriticalDaryConnectedFiniteSetTail`, existence and uniqueness of the rate law; $C_1$ identified by uniqueness of limits | $d\ge2$; shared $C_1$ as a hypothesis (D3, D6) |
 | 8 | Theorem 6 | p. 7 | [`theorem_6`](PredatorPreyTrees/Statements.lean#L199) | Exact | Proved here (`Proofs/Theorem6.lean`); not in the library | `hκ` unused (D7) |
 | 9 | Corollary 7 | p. 7 | [`corollary_7`](PredatorPreyTrees/Statements.lean#L211) | Exact | Proved here (`Proofs/Corollary7.lean`), including non-explosion of the birth process | Almost-sure equivalence on the inputs (D8); `hκ` unused (D7) |
-| 10 | Theorem 8 | p. 8 | [`theorem_8`](PredatorPreyTrees/Statements.lean#L220) | Stronger | Proved here from Corollary 7 and a first-moment bound (`Proofs/Theorem8.lean`) | Different route, weaker hypothesis (D9); `hφ`, `hge` unused (D7) |
+| 10 | Theorem 8 | p. 8 | [`theorem_8`](PredatorPreyTrees/Statements.lean#L220) | Exact | Proved here from Corollary 7 and a first-moment bound (`Proofs/Theorem8.lean`) | Different route (D9); the declaration keeps the paper's `hφ` and `hge`, which the proof does not use (D7) |
 | 11 | Theorem 9 (i) | p. 10 | [`theorem_9_i`](PredatorPreyTrees/Statements.lean#L153) | Restricted | Library `BRW.ahzCriticalDaryFixedStartTail`; constants matched here (`Proofs/Theorem9i.lean`) | Cited result, paper's walk only (D10) |
 | 12 | Theorem 9 (ii) | p. 10 | [`theorem_9_ii`](PredatorPreyTrees/Statements.lean#L165) | Restricted | Library `BRW.ahzSubcriticalFixedStartTail` and `subcriticalRootConstant` (`Proofs/Theorem9ii.lean`) | Cited result, paper's walk only (D10) |
 | 13 | Proposition 10 (i) | p. 11 | [`proposition_10_i`](PredatorPreyTrees/Statements.lean#L178) | Restricted | Library `critical_dary_progeny_tail_le` (`Proofs/Proposition10i.lean`) | Denominator multiplied out (D11) |
@@ -105,9 +107,15 @@ difference says so.
   a probability measure whose restriction to every finite rooted subtree is the law of the
   finite-state chain (`ceFiniteRateLaw`: $S\to I$ at rate $\lambda$ times the number of infected
   neighbours, $I\to R$ at rate equal to the number of recovered neighbours, a recovered vertex
-  attached to the root), and under which every vertex outside `T` stays susceptible. Theorem 1,
-  Proposition 3 and Theorems 4 and 5 quantify over every such `μ`, so the statements do not
-  assume the coupling; existence and uniqueness of `μ` come from the library.
+  attached to the root), and under which, for each fixed time $t$ and each vertex $u$ outside `T`,
+  $X_t(u)=S$ almost surely. This condition is coordinatewise: it does not say that almost every
+  path is susceptible outside `T` at all times simultaneously. Theorem 1, Proposition 3 and
+  Theorems 4 and 5 quantify over every such `μ`, so the statements do not assume the coupling;
+  existence and uniqueness of `μ` come from the library. Pathwise properties belong to the
+  standard realization: for the process started from the root and $\lambda>0$, Theorem 1
+  identifies every such `μ` with the law of `couplingPath T 0 c` under $c\sim$ `clockLaw λ`, and
+  for every `c` that path is susceptible outside `T` at every time; `μ` itself asserts only the
+  coordinatewise condition.
 - **The coupling.** `clockLaw λ` gives every vertex an $\mathrm{Exp}(1)$ recovery clock and an
   independent $\mathrm{Exp}(\lambda)$ infection clock. `recoveryWalk x` is $R(u)=x+\sum_{v\in[\![\varnothing,u]\!]}$
   (recovery clocks), `infectionWalk` is $I(u)=\sum_{v\in]\!]\varnothing,u]\!]}$ (infection clocks),
@@ -115,8 +123,14 @@ difference says so.
   is the process of Theorem 1 with delay $x$: `I` if $I(u)\le t<R(u)$ and `R` if $R(u)\le t$, when
   $u\in T$ and $W\ge0$ on $[\![\varnothing,u]\!]$, and `S` otherwise. Theorem 1 has $x=0$.
 - **Counts.** `everInfected X` is the set of vertices that are infected or recovered at some
-  integer time; on the chase–escape process a vertex that is ever infected stays infected, then
-  recovered, so this is the set of vertices ever infected. `infectedCount` is its `encard`
+  integer time, which makes the counts measurable. Its reading as the set of vertices ever
+  infected, at any real time $t\ge0$, belongs to the standard realization: in
+  `couplingPath T x c` the status of each vertex is `S`, then `I`, then `R` as time grows (a
+  phase may be empty), so a vertex infected or recovered at some real time is so at every later
+  integer time. For the process started from the root and $\lambda>0$, Theorem 1 then gives the
+  counts, under every law satisfying `IsChaseEscapeLaw`, the law of the numbers of vertices
+  infected or recovered at some real time in `couplingPath T 0 c` under $c\sim$ `clockLaw λ`.
+  `infectedCount` is its `encard`
   (possibly infinite), `generationInfectedCount` its generation-`n` part, and `infectedTail μ n`
   is $P(Z>n)$. `GetsExtinct X` says that at some time no vertex is infected.
 - **Killed branching random walks.** `chaseEscapeReproductionLaw ν λ` is the point-process law
@@ -203,8 +217,10 @@ satisfying `IsChaseEscapeLaw` exists on every tree, and Theorem 4 (ii) supplies 
 - `hκ` ($\kappa$ concentrated on $(0,\infty)$) in Theorem 6 and Corollary 7: both results hold for
   every timer law; the hypothesis keeps the paper's domain.
 - `hfin` in Proposition 3: see D5.
-- `hφ` ($\phi$ finite near $0$) and `hge` ($\lambda\phi(u)/u\ge1$ wherever finite) in Theorem 8:
-  the proof uses only the attained point of `hmin` (D9).
+- `hφ` ($\phi$ finite near $0$) and `hge` ($\lambda\phi(u)/u\ge1$ wherever finite, which makes the
+  value attained in `hmin` a minimum) in Theorem 8: the compared declaration `theorem_8` keeps
+  both, as the paper's Theorem 8 has them, and its proof uses only the attained point of `hmin`
+  (D9).
 
 ### D8: Corollary 7, form
 
@@ -215,19 +231,22 @@ children of $u$ is its timer $K_u$, and their displacements are the arrival time
 the equivalence holds almost surely. The converse direction uses that the Poisson births do not
 explode, which is proved.
 
-### D9: Theorem 8, route and weaker hypothesis
+### D9: Theorem 8, route
 
 - **Paper:** the minimizer $u_\star$ of $\lambda\phi(u)/u$ satisfies $\tilde\psi'(u_\star)=0$.
 - **Formalization:** a first-moment bound. If $\theta>0$ satisfies $\lambda\phi(\theta)/\theta=1$ and
   $\phi(\theta)<\infty$, then $E[\text{number of individuals born}]\le\theta/\lambda$ (the exponential
-  weight is lost to the killing), so the process is finite, and extinct, almost surely. This needs
-  only the attained point of `hmin`.
+  weight is lost to the killing), so the process is finite, and extinct, almost surely. This
+  argument needs only the attained point of `hmin`.
 - **Reason:** the stationarity step fails when the minimizer is an endpoint of the domain of
   $\phi$. Example: $K$ with density proportional to $e^{-k}(1+k)^{-4}$ and
   $\lambda=1/\phi(1)$.
 - **Classification:** error in the paper (proof step); the theorem is true as stated.
-- **Effect:** the Lean theorem is stronger than the paper's; the paper's statement is a checked
-  special case. Its hypotheses `hφ` and `hge` are kept and unused (D7).
+- **Effect:** none on the compared statement. `theorem_8` keeps all of the paper's hypotheses,
+  `hφ` and `hge` included, and is the paper's Theorem 8 (Form: Exact). The argument shows that a
+  weaker hypothesis suffices: some $\theta>0$ with $\phi(\theta)<\infty$ and
+  $\lambda\phi(\theta)/\theta=1$. That stronger statement is not a declaration of this repository
+  and is not in `comparator.json`, so it is not claimed as a compared result.
 
 ### D10: Theorem 9, a cited result
 
@@ -243,11 +262,16 @@ $+\infty$). The Lean statement multiplies the denominator out, and is trivially 
 
 ### D12: Laws, counts and measurability
 
-Theorem 1 equates measures on the full product path space, with vertices outside the tree
-susceptible. Corollary 2 and Theorem 6 are stated on measurable preimages, for every subset of the
+Theorem 1 equates measures on the full product path space, with its product $\sigma$-algebra;
+for every `c`, the path `couplingPath T 0 c` is susceptible outside the tree at every time, while
+a law satisfying `IsChaseEscapeLaw` makes vertices outside the tree susceptible almost surely at
+each fixed time (see "Definitions and modelling choices"). Corollary 2 and Theorem 6 are stated
+on measurable preimages, for every subset of the
 count space $\mathbb N_\infty$ in Corollary 2 and for every measurable set of paths in Theorem 6.
 Counts are made at integer times (see "Definitions and modelling choices"). `GetsExtinct` is stated
-for the real-time process, and Proposition 3 is proved for it almost surely.
+for the real-time process, and Proposition 3 is proved for it almost surely. Since it quantifies
+over all real times, `GetsExtinct` need not be an event of the product $\sigma$-algebra; "almost
+surely" means here, as `∀ᵐ` does in Mathlib, that its complement has outer measure $0$.
 **Classification:** formalization choice. **Effect:** none.
 
 ### Errors in cited works
@@ -282,8 +306,11 @@ published is the author's decision. Page numbers are those of arXiv v2.
 
 ## Verification and assumptions
 
-All items concern the repository's first commit, `b33f37f`, with Lean `v4.35.0`, Mathlib
-`56a0058…` and random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in `lake-manifest.json`.
+The local items concern the repository's first commit, `b33f37f`, and the official preflight
+concerns `c0b51f5`, which has the same Lean sources, with Lean `v4.35.0`, Mathlib `56a0058…` and
+random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in `lake-manifest.json`. Neither was rerun on the
+later commits, which change documentation, metadata and the docstrings of `Defs.lean` and
+`Challenge.lean` only, with no declaration change.
 
 - **Axioms:** the axiom closure of each of the 14 statements is `propext`, `Classical.choice` and
   `Quot.sound`, with no `sorryAx`. **passed**
@@ -307,7 +334,9 @@ All items concern the repository's first commit, `b33f37f`, with Lean `v4.35.0`,
     recorded above.
   - *Freeze:* the statements, the definitions, the Challenge and `comparator.json` were frozen
     before the proofs, and checked byte for byte at each merge of a proof, together with the
-    axioms.
+    axioms. The docstrings of `Defs.lean` and `Challenge.lean` were revised after the proofs; a
+    check against the freeze record then found every frozen declaration (types and definition
+    values) unchanged.
   - *Replay by outsiders:* the freeze records are not in the repository, so outsiders cannot
     currently replay the byte-for-byte checks. **passed (internal)**
 - **Source-fidelity review:** the audits above found 5 (Sol) and 6 (Astra) statements matching
@@ -321,7 +350,7 @@ All items concern the repository's first commit, `b33f37f`, with Lean `v4.35.0`,
     `position_cons`), and one definition hole, `BGW.BranchingRandomWalk.position`, pinned by
     `position_nil` and `position_cons`.
   - Permitted axioms: `propext`, `Quot.sound` and `Classical.choice`. NanoDa enabled.
-  - `Challenge.lean` (915 lines) imports only Mathlib.
+  - `Challenge.lean` (915 lines at `b33f37f`) imports only Mathlib.
   - Outcome: statements and reachable constants match; only permitted axioms occur.
   - **passed (local)**
 - **Kernel replay:** `leanchecker` and NanoDa ran on the Solution export with no error output.
@@ -367,4 +396,5 @@ No coverage obligation remains: all 14 statements are proved. What remains open:
 
 1. **The written proofs.** Where a library theorem replaces the paper's argument, the written proof
    is not checked by Lean. The slips found are listed under "Corrections to the paper".
-2. **Palomar registration:** not yet requested.
+2. **Palomar registry:** this repository is not registered in the Palomar registry at this
+   commit.

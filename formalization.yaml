@@ -29,9 +29,11 @@ project:
     process has the law of a process built from two branching random walks.
     Corollary 7: almost surely, that process becomes extinct if and only if a
     branching random walk killed at 0 has finitely many individuals. Theorem 8:
-    if φ(s) = E[e^{sK}] is finite near 0 and min over u > 0 of λφ(u)/u equals 1,
-    the process becomes extinct almost surely; the proof needs only a point
-    θ > 0 with λφ(θ)/θ = 1 and φ(θ) < ∞. Theorem 9 (Aïdékon, Hu and Zindy), on
+    if φ(s) = E[e^{sK}] is finite near 0 and min over u > 0 of λφ(u)/u equals 1
+    (attained, with λφ(u)/u ≥ 1 wherever φ(u) is finite), the process becomes
+    extinct almost surely; the compared statement keeps these hypotheses,
+    although its proof uses only a point θ > 0 with λφ(θ)/θ = 1 and
+    φ(θ) < ∞. Theorem 9 (Aïdékon, Hu and Zindy), on
     the d-ary tree with d ≥ 2, for the branching random walk with point process
     Σ δ_{E − E_i} killed at 0 and started from x ≥ 0: for λ = λ_c,
     P_x(Z > n) ∼ (1/(d−1)) R(x) e^{ρ⋆x} (Q₀[e^{−ρ⋆S_{τ₀⁻}}] − 1)/(n ln(n)²),
@@ -183,15 +185,31 @@ fidelity:
     in the paper's convention. Corollary 7 is stated as an almost-sure
     equivalence on the inputs of the process. Proposition 3 is proved via the
     expected number of survivors tending to 0 instead of the almost-sure
-    convergence of a martingale. Theorem 8 is proved by a first-moment bound
-    at a point θ > 0 with λφ(θ)/θ = 1 and φ(θ) < ∞, so it holds under a weaker
-    hypothesis; the paper's stationarity step fails when the minimizer is an
-    endpoint of the domain of φ. The paper's hypotheses kept although unused
-    are hκ in Theorem 6 and Corollary 7, hfin in Proposition 3, and hφ and hge
-    in Theorem 8. Proposition 10 (i) is stated with the denominator
+    convergence of a martingale. Theorem 8 is stated with the paper's
+    hypotheses: the declaration keeps hφ (φ finite near 0) and hge
+    (λφ(u)/u ≥ 1 wherever φ(u) is finite, which makes the attained value a
+    minimum). Its proof, a first-moment bound at a point θ > 0 with
+    λφ(θ)/θ = 1 and φ(θ) < ∞, uses neither. That proof also covers a
+    minimizer at an endpoint of the domain of φ, a case within the paper's
+    hypotheses where the paper's stationarity step fails. The stronger
+    statement under the weaker hypothesis is not a declaration and is not
+    compared. The paper's
+    hypotheses kept in the compared statements although unused are hκ in
+    Theorem 6 and Corollary 7, hfin in Proposition 3, and hφ and hge in
+    Theorem 8. Proposition 10 (i) is stated with the denominator
     n ln(n)² multiplied out, which is trivially true at n = 1. The chase-escape
     law is specified by IsChaseEscapeLaw, a public copy of the library's rate
-    law, and infection counts are taken at integer times. Most proofs of
+    law: its restrictions to finite rooted subtrees are the finite-state
+    chains, and for each fixed time and each vertex outside the tree the
+    vertex is susceptible almost surely. That condition is coordinatewise and
+    does not make paths susceptible outside the tree at all times at once.
+    Infection counts are taken at integer times. Pathwise readings (vertices
+    outside the tree susceptible at every time, the count as the number of
+    vertices infected or recovered at some real time) hold in the
+    realization of Theorem 1: for every c, the path couplingPath T 0 c is
+    susceptible outside the tree at every time, and Theorem 1 identifies
+    every law satisfying IsChaseEscapeLaw for the process started from the
+    root, with λ > 0, with the law of couplingPath T 0 c under c ∼ clockLaw λ. Most proofs of
     Theorems 1, 4, 5 and 9 and Proposition 10 reduce to random-trees-lean
     theorems rather than following the paper's written arguments.
     FORMALIZATION_REPORT.md records every difference and the corrections to
@@ -209,9 +227,10 @@ review:
     re-audited by a reviewer from a different model family than its author. A
     local run of the Comparator tools (statement comparison, axiom check,
     leanchecker and NanoDa replay) passed on this repository's first commit,
-    b33f37f; later commits change only documentation and metadata. The
-    official Palomar full preflight (Comparator, con-ron and NanoDa) passed
-    on commit c0b51f5, with the same Lean sources.
+    b33f37f, and the official Palomar full preflight (Comparator, con-ron and
+    NanoDa) passed on commit c0b51f5, with the same Lean sources. Neither
+    was rerun on the later commits, which change documentation, metadata and
+    the docstrings of two Lean files only, with no declaration change.
 alignment:
   namespace: PredatorPreyTrees
   statements:
@@ -264,7 +283,10 @@ alignment:
       lean: PredatorPreyTrees.theorem_8
       module: PredatorPreyTrees.Statements
       status: proved
-      note: Proved by a first-moment bound under a weaker hypothesis; hφ and hge kept, unused.
+      note: >-
+        The declaration keeps the paper's hypotheses hφ and hge; its proof, a
+        first-moment bound, does not use them. The stronger statement without
+        them is not compared.
     - source: Theorem 9 (i)
       lean: PredatorPreyTrees.theorem_9_i
       module: PredatorPreyTrees.Statements

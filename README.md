@@ -3,9 +3,11 @@
 [![CI](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/predator-prey-trees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
-replay, with `scripts/local_compare.py`) passed on this repository's first commit, `b33f37f`;
-later commits change only documentation and metadata. The official Palomar full preflight
-(Comparator, con-ron and NanoDa) passed on commit `c0b51f5`, with the same Lean sources. The CI badge above shows the build of the current `main`.
+replay, with `scripts/local_compare.py`) passed on this repository's first commit, `b33f37f`, and
+the official Palomar full preflight (Comparator, con-ron and NanoDa) on commit `c0b51f5`, with the
+same Lean sources. Neither was rerun on the later commits, which change documentation, metadata
+and the docstrings of two Lean files only, with no declaration change. The CI badge above shows
+the build of the current `main`.
 
 Lean 4 formalization of *Predator-prey dynamics on infinite trees: a branching random walk
 approach* by Igor Kortchemski ([arXiv:1312.4933v2](https://arxiv.org/abs/1312.4933v2)), published in
@@ -47,10 +49,21 @@ process $\sum_{i\le U}\delta_{E-E_i}$, $E\sim\mathrm{Exp}(1)$, $E_i\sim\mathrm{E
 Theorem 5 is stated for $d\ge2$ (the paper prints $d\ge1$). Theorem 9 is Theorem 1 of Aïdékon, Hu
 and Zindy, stated only for the paper's branching random walk. In Corollary 2 with $x>0$, the delayed
 process is taken to be the process of Theorem 1 with delay $x$, as in the paper's convention.
-Corollary 7 is an almost-sure equivalence on the inputs of the process. Four hypotheses are kept
-from the paper although the proofs do not use them: `hκ` in Theorem 6 and Corollary 7, `hfin` in
-Proposition 3, and `hφ` and `hge` in Theorem 8, which therefore holds under a weaker hypothesis. The
-conjecture of Section 2.4 and the remarks are not formalized. The paper's corrections, none of which
+Corollary 7 is an almost-sure equivalence on the inputs of the process. Four hypotheses of the paper
+are kept in the compared statements although the proofs do not use them: `hκ` in Theorem 6 and
+Corollary 7, `hfin` in Proposition 3, and `hφ` and `hge` in Theorem 8. In particular `theorem_8`
+keeps both the finiteness of $\phi$ near $0$ and the lower bound $\lambda\phi(u)/u\ge1$ that makes
+the attained value a minimum. Its proof argument needs only a point $\theta>0$ with
+$\phi(\theta)<\infty$ and $\lambda\phi(\theta)/\theta=1$, but no declaration states that
+stronger result and it is not compared, so it is not claimed here.
+`IsChaseEscapeLaw` specifies the law of the process by its restrictions to finite subtrees and,
+for each fixed time and each vertex outside the tree, susceptibility almost surely; pathwise
+readings (vertices outside the tree susceptible at every time, $Z$ as the number of vertices
+infected or recovered at some real time) hold in the realization of Theorem 1 of the process
+started from the root ($\lambda>0$), and by Theorem 1 the counts, made at integer times, have
+under every law satisfying `IsChaseEscapeLaw` the law of the same counts in that realization (see
+the report's "Definitions and modelling choices"). The conjecture of Section 2.4 and the remarks
+are not formalized. The paper's corrections, none of which
 changes a formalized statement beyond these scope choices, are in the report's
 [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper): the constant
 $\lambda d/(d+1)$ in the proof of Theorem 5 (ii) should be $\lambda d/(1+\lambda)$, the proof of

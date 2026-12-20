@@ -181,7 +181,12 @@ def ceFiniteRateLaw (T : Tree) (lam : ℝ) (A U : Finset Address) :
 /-- `μ` is the law of the chase--escape process on `T` with infection intensity `λ`, started with
 `A` infected, every other vertex susceptible, and a recovered vertex attached to the root: a
 probability measure on paths whose restriction to every finite rooted subtree `U` is the law of the
-chain on `U`, and under which every vertex outside `T` stays susceptible. -/
+chain on `U`, and under which `X t u = S` almost surely for each fixed time `t` and each vertex `u`
+outside `T`. This last condition is coordinatewise: it does not make almost every path
+susceptible outside `T` at all times at once. That pathwise property belongs to the standard
+realization: for `A = {∅}` and `λ > 0`, Theorem 1 identifies every such `μ` with the law of
+`couplingPath T 0 c` under `c ∼ clockLaw λ`, and for every `c` that path is susceptible outside
+`T` at every time. -/
 def IsChaseEscapeLaw (T : Tree) (lam : ℝ) (A : Finset Address) (μ : Measure ChaseEscapePath) :
     Prop :=
   IsProbabilityMeasure μ ∧
@@ -259,9 +264,13 @@ def couplingPath (T : Tree) (x : ℝ) (c : Address → ℝ × ℝ) : ChaseEscape
     else .S
 
 /-- The vertices that have been infected along a path: those infected or recovered at some
-integer time. Sampling at countably many times makes the count measurable; on the chase--escape
-process a vertex that is ever infected stays infected until it recovers and stays recovered
-afterwards, so it is infected or recovered at every later integer time. -/
+integer time. Sampling at countably many times makes the count measurable. Its reading as the set
+of vertices ever infected, at any real time, belongs to the standard realization: in
+`couplingPath T x c` the status of each vertex is `S`, then `I`, then `R` as time grows (a phase
+may be empty), never going back, so a vertex infected or recovered at some real time is so at
+every later integer time. For `A = {∅}` and `λ > 0`, Theorem 1 then gives the count, under every
+law satisfying `IsChaseEscapeLaw`, the law of the number of vertices infected or recovered at
+some real time in `couplingPath T 0 c` under `c ∼ clockLaw λ`. -/
 def everInfected (X : ChaseEscapePath) : Set Address :=
   {u | ∃ n : ℕ, X n u = .I ∨ X n u = .R}
 
